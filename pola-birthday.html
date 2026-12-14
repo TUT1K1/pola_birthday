@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf6f1">
+<title>Для тебя, Поля ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+:root{--bg:#fbf6f1;--paper:#fffdfa;--ink:#57483f;--muted:#8e7c70;--gold:#b58b61;--rose:#ead5d0;--line:#eee2d8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:22px 14px;display:grid;place-items:center;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(circle at 8% 10%,#f1e2dd 0,transparent 34%),radial-gradient(circle at 90% 88%,#eee2d1 0,transparent 36%),var(--bg)}
+button{font:inherit}
+.shell{width:min(100%,620px);position:relative}
+.card{background:rgba(255,253,250,.96);border:1px solid #e8d9ca;border-radius:26px;padding:clamp(24px,6vw,42px);box-shadow:0 22px 70px #6c4e3515;text-align:center;animation:in .55s ease}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hidden{display:none!important}
+.kicker{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700}
+h1,h2,.serif{font-family:'Playfair Display',serif;font-weight:400;color:#80634f}
+h1{font-size:clamp(43px,11vw,68px);line-height:1.04;margin:22px 0 15px}
+h2{font-size:clamp(31px,8vw,42px);line-height:1.15;margin:15px 0}
+p{font-size:14px;line-height:1.85;color:var(--muted)}
+.flower{font-size:27px;color:var(--gold);margin:15px 0}
+.btn{border:0;border-radius:50px;padding:15px 26px;background:#ad8361;color:white;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 8px 20px #9a70401f;transition:.2s}
+.btn:hover{transform:translateY(-2px);background:#916b4e}
+.btn:focus-visible,.option:focus-visible{outline:3px solid #d5b48e;outline-offset:3px}
+.btn.ghost{background:transparent;color:#9b7654;border:1px solid #d9c4ae;box-shadow:none}
+.progress-track{height:4px;background:#eee5dc;border-radius:9px;overflow:hidden;margin:22px 0 27px}
+.progress{height:100%;width:0;background:linear-gradient(90deg,#bd956d,#e7cbb0);transition:width .35s}
+.count{font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.question{font-family:'Playfair Display',serif;font-size:clamp(25px,6vw,32px);line-height:1.3;color:#705644;margin:20px 0 24px}
+.options{display:grid;gap:10px;text-align:left}
+.option{border:1px solid var(--line);background:#fffaf6;border-radius:14px;padding:14px 16px;color:#625248;font-size:13px;line-height:1.5;text-align:left;cursor:pointer;transition:.18s}
+.option:hover{border-color:#c9a783;background:#faf1e9}
+.option.selected{border-color:#b58b61;background:#f7eee5;box-shadow:inset 0 0 0 1px #b58b61}
+.feedback{min-height:54px;padding:13px 0 4px;color:#9b7654;font-size:13px;line-height:1.6}
+textarea{width:100%;min-height:112px;border:1px solid #e8dcd0;border-radius:14px;padding:15px;background:#fffaf6;color:var(--ink);font:14px/1.6 'DM Sans',sans-serif;resize:vertical;outline:none}
+textarea:focus{border-color:var(--gold)}
+.actions{margin-top:12px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:22px 0}
+.memory{height:145px;border-radius:15px;background:linear-gradient(145deg,#f3e5dc,#e8d7c7);display:grid;place-items:center;overflow:hidden;border:3px solid white;box-shadow:0 5px 16px #80634f14;position:relative}
+.memory:nth-child(2){background:linear-gradient(145deg,#eee4d9,#e7cfc9)}
+.memory:nth-child(3){background:linear-gradient(145deg,#e9ded1,#f3e8e0)}
+.memory:nth-child(4){background:linear-gradient(145deg,#f1e2dc,#e6d9c9)}
+.memory span{font-family:'Playfair Display',serif;color:#987b64;font-size:14px}
+.memory img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.letter{background:#fffaf3;border:1px solid #eadccc;border-radius:16px;padding:22px;text-align:left;margin:22px 0}
+.letter p{white-space:pre-line;color:#6b594d;margin:0;font-size:14px}
+.signature{text-align:right;font-family:'Playfair Display',serif;color:#a27c59;font-size:23px;margin-top:20px}
+.note{font-size:11px!important}
+.decoration{position:fixed;pointer-events:none;color:#c6a37e;opacity:.5;font-size:22px}
+#d1{top:5%;left:5%}#d2{bottom:6%;right:5%}
+@media(max-width:390px){.card{padding:24px 18px}.memory{height:120px}}
+</style>
+</head>
+<body>
+<div class="decoration" id="d1">✿</div><div class="decoration" id="d2">✧</div>
+<main class="shell">
+<section class="card" id="welcome">
+  <div class="kicker">Особенное приглашение</div><div class="flower">✧ ❀ ✧</div>
+  <h1>Для тебя,<br>Поля</h1>
+  <p>Сегодня тебя ждёт маленькое приключение: несколько вопросов о самом важном и подарок, который приготовлен с теплом.</p>
+  <div class="flower">♡</div>
+  <p>Здесь не бывает неправильных ответов. Просто выбирай то, что ближе сердцу.</p>
+  <button class="btn" onclick="start()">Начать приключение</button>
+  <p class="note">Сделано специально для тебя ❤️</p>
+</section>
+
+<section class="card hidden" id="quiz">
+  <div class="kicker">Путь к подарку</div><div class="progress-track"><div class="progress" id="bar"></div></div>
+  <div class="count" id="count"></div><div class="question" id="question"></div>
+  <div class="options" id="options"></div>
+  <div id="writtenWrap" class="hidden"><textarea id="written" placeholder="Напиши всё, что хочется..."></textarea></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <div class="actions"><button class="btn hidden" id="next" onclick="next()">Продолжить</button></div>
+  <p class="note">Не торопись. Это маленький праздник для тебя.</p>
+</section>
+
+<section class="card hidden" id="finish">
+  <div class="kicker">Испытание завершено</div><div class="flower">✧ ❀ ✧</div>
+  <h2>Ты прошла этот путь!</h2>
+  <p>Спасибо, что уделила время этим маленьким вопросам. А теперь — самое главное.</p>
+  <div style="font-size:58px;margin:20px">💌</div>
+  <h2 style="font-size:30px">Твой подарок уже здесь</h2>
+  <p>Осталось только открыть его…</p>
+  <button class="btn" onclick="openLetter()">Открыть поздравление</button>
+</section>
+
+<section class="card hidden" id="letter">
+  <div class="kicker">С любовью и теплом</div><div class="flower">❀ ♡ ❀</div>
+  <h2>С днём рождения,<br>Поля!</h2>
+  <div class="gallery" aria-label="Место для фотографий">
+    <div class="memory"><span>Наш момент ♡</span></div>
+    <div class="memory"><span>Тёплое воспоминание</span></div>
+    <div class="memory"><span>Улыбка на память</span></div>
+    <div class="memory"><span>Вместе лучше</span></div>
+  </div>
+  <div class="letter">
+    <p>Дорогая Поля!
+
+Поздравляю тебя с днём рождения!
+
+Желаю тебе крепкого здоровья, душевного спокойствия, искренней радости и как можно больше счастливых моментов. Пусть рядом всегда будут люди, с которыми тепло, спокойно и можно быть собой.
+
+Пусть сбываются даже самые заветные желания, каждый новый год приносит приятные открытия, а поводов улыбаться будет намного больше, чем поводов грустить.
+
+Спасибо тебе за наше общение, доверие, поддержку и за то, что ты есть в моей жизни. Для меня ты не просто тётя, а очень близкий и родной человек. Я это ценю и очень хочу, чтобы ты всегда была счастлива.
+
+Обнимаю крепко! ❤️</p>
+    <div class="signature">Твой племянник ♡</div>
+  </div>
+  <div class="flower">✧ ✧ ✧</div><h2 style="font-size:30px">Будь счастлива! ❤️</h2>
+  <p>Пусть впереди будет много прекрасного.</p>
+  <button class="btn ghost" onclick="confetti()">Ещё немного волшебства ✨</button>
+</section>
+</main>
+<script>
+const questions=[
+ {q:"Что делает обычный день чуточку счастливее?",a:["Искренняя улыбка близкого человека","Неожиданный приятный сюрприз","Хорошие новости","Время, проведённое с родными","Возможность просто отдохнуть"],reaction:"И правда! Иногда именно такие мелочи делают жизнь прекраснее. ❤️"},
+ {q:"Какой подарок способен по-настоящему порадовать?",a:["Тот, о котором давно мечтала","Тот, который сделан своими руками","Неожиданный сюрприз","Подарок с особенным смыслом","Самое главное — внимание и забота"],reaction:"Самые ценные подарки не всегда измеряются деньгами!"},
+ {q:"Что важнее всего в близких людях?",a:["Искренность","Доверие","Поддержка","Умение выслушать","Возможность быть собой"],reaction:"Кажется, всё это и делает отношения по-настоящему близкими. ❤️"},
+ {q:"Какой отдых кажется самым приятным?",a:["Уютный вечер дома","Прогулка на свежем воздухе","Путешествие в новое место","Встреча с любимыми людьми","День, когда никуда не нужно спешить"],reaction:"Главное, чтобы отдых приносил удовольствие и восстанавливал силы!"},
+ {q:"Чего хочется пожелать себе в новом году жизни?",a:["Крепкого здоровья","Большого счастья","Исполнения заветных желаний","Душевного спокойствия","Побольше поводов улыбаться"],reaction:"Пусть всё это обязательно станет частью твоей жизни! ❤️"},
+ {q:"И последний вопрос — своими словами: какое одно желание ты бы загадала на ближайший год?",type:"text",reaction:"Спасибо, что поделилась своим желанием. Пусть у него обязательно появится возможность исполниться! ❤️"}
+];
+let index=0,chosen=false;
+const $=id=>document.getElementById(id);
+function screen(id){["welcome","quiz","finish","letter"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"});}
+function start(){index=0;screen("quiz");render();}
+function render(){
+ chosen=false;const q=questions[index];
+ $("count").textContent=`ВОПРОС ${index+1} ИЗ ${questions.length}`;
+ $("bar").style.width=`${index/questions.length*100}%`;
+ $("question").textContent=q.q;$("options").innerHTML="";$("feedback").textContent="";$("next").classList.add("hidden");
+ $("writtenWrap").classList.toggle("hidden",q.type!=="text");
+ if(q.type==="text"){$("written").value="";return;}
+ q.a.forEach(label=>{const b=document.createElement("button");b.className="option";b.type="button";b.textContent=label;b.onclick=()=>choose(b,q);$("options").appendChild(b);});
+}
+function choose(button,q){if(chosen)return;chosen=true;button.classList.add("selected");[...$("options").children].forEach(b=>b.disabled=true);$("feedback").textContent=q.reaction;$("next").classList.remove("hidden");}
+$("written").addEventListener("input",()=>{const value=$("written").value.trim();$("next").classList.toggle("hidden",value.length<2);});
+function next(){if(index===questions.length-1){$("bar").style.width="100%";screen("finish");return;}index++;render();}
+function openLetter(){screen("letter");confetti();}
+function confetti(){const glyphs=["✦","♡","✿","✧","❀"];for(let i=0;i<34;i++){const e=document.createElement("span");e.textContent=glyphs[Math.floor(Math.random()*glyphs.length)];Object.assign(e.style,{position:"fixed",left:Math.random()*100+"vw",top:"-30px",zIndex:99,pointerEvents:"none",fontSize:15+Math.random()*18+"px",color:["#c4a174","#e5b7b1","#d7c3a9"][i%3],transition:"transform 3s ease,opacity 3s"});document.body.appendChild(e);requestAnimationFrame(()=>{e.style.transform=`translate(${Math.random()*100-50}px,${innerHeight+80}px) rotate(400deg)`;e.style.opacity="0";});setTimeout(()=>e.remove(),3200);}}
+</script>
+</body>
+</html>
